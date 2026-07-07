@@ -168,6 +168,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   filter: drop-shadow(0 22px 34px rgba(0,0,0,.38));
 }
 .cutout img { width: 100%; height: auto; }
+/* tall clippings in in-flow columns must never push the needle below the fold */
+.panel:not(.layout-burn):not(.layout-center) .stage-right > .cutout img { max-height: 62vh; object-fit: contain; }
 .cutout.grain img { animation: grain-flicker 1.4s steps(3) infinite; }
 @keyframes grain-flicker {
   0%, 100% { opacity: .92; } 50% { opacity: .84; }
@@ -422,8 +424,11 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   grid-template-areas: 'era' 'left' 'foot';
   place-items: start center;
 }
+/* hero has no portrait; its empty stage would otherwise auto-place into an
+   implicit row and push the scroll cue below the fold */
+.panel.hero .stage-right { display: none; }
 .panel.hero .stage-left { align-items: center; text-align: center; padding-left: 0; }
-.panel.hero .headline { align-items: center; font-size: clamp(4.4rem, 15.5vw, 15rem); }
+.panel.hero .headline { align-items: center; font-size: clamp(4.4rem, min(15.5vw, 21vh), 15rem); }
 .panel.hero .era { padding-left: 0; justify-self: center; }
 .panel.hero .controls { justify-content: center; padding-left: 0; }
 .scroll-cue {
@@ -451,7 +456,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .duel-row .vs { font-family: var(--serif); font-style: italic; font-size: .6em; opacity: .7; }
 
 /* finale */
-.stub-wall { display: flex; flex-direction: column; gap: 10px; max-width: 60ch; }
+.stub-wall { display: flex; flex-direction: column; gap: 6px; max-width: 60ch; }
 .stub {
   background: var(--paper);
   color: var(--ink);
@@ -575,12 +580,24 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .layout-type .headline { font-size: clamp(3.8rem, 12vw, 11.5rem); }
   .layout-type .cutout { width: min(100%, 36vh); }
 
-  /* center: symmetric shrine */
+  /* center: symmetric shrine — portrait is an absolute backdrop so the whole
+     composition always rests inside one viewport; the type anchors at the base */
   .layout-center .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'right' 'left' 'foot'; }
-  .layout-center .stage-right { min-height: 44vh; }
-  .layout-center .cutout { width: min(46vh, 60vw); }
-  .layout-center .stage-left { align-items: center; text-align: center; padding-left: 0; }
-  .layout-center .headline { align-items: center; }
+  .layout-center .stage-right { position: absolute; inset: 7vh 0 0; z-index: 1; align-items: flex-start; min-height: 0; }
+  .layout-center .cutout { width: min(58vh, 44vw); }
+  .layout-center .stage-left {
+    position: relative; z-index: 3;
+    margin-top: auto;
+    align-items: center; text-align: center;
+    padding-left: 0;
+    gap: 14px;
+  }
+  .layout-center .headline {
+    align-items: center;
+    flex-direction: row; flex-wrap: wrap; justify-content: center;
+    column-gap: .3em;
+    font-size: clamp(3rem, 7.5vw, 7rem);
+  }
   .layout-center .controls { justify-content: center; padding-left: 0; }
 }
 
