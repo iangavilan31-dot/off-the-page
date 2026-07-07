@@ -1,0 +1,11 @@
+* { margin: 0; box-sizing: border-box; }
+.boot {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #C8102E;
+  color: #fff;
+  font-family: Haettenschweiler, 'Arial Narrow', Impact, sans-serif;
+  font-size: clamp(3rem, 12vw, 10rem);
+  letter-spacing: 0.02em;
+}
