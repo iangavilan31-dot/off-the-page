@@ -143,7 +143,6 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .hl-line {
   display: inline-block;
   white-space: nowrap;
-  text-shadow: 3px 3px 0 rgba(0,0,0,.18);
 }
 .hl-char { display: inline-block; }
 
@@ -485,7 +484,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .viola .v-strings line, .viola .v-bridge { stroke: var(--ink); stroke-width: 1.6; }
 .viola .v-bridge { stroke-width: 3; }
 .you-cut .you-hole { fill: var(--field); }
-.you-cut .you-paper { fill: var(--paper); }
+.you-cut .you-paper { fill: url(#youdots); }
+.you-cut .you-border { fill: none; stroke: #f5f0e4; stroke-width: 9; }
 .you-cut text {
   font-family: var(--headline);
   font-size: 30px;
@@ -540,6 +540,50 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .credits li { list-style: none; opacity: .82; }
 .credits .fin { margin-top: 3em; letter-spacing: .2em; font-size: 11px; opacity: .65; }
 
+/* ---------- layout variants (the cut rhythm: no two adjacent beats share a grid) ---------- */
+
+@media (min-width: 821px) {
+  /* mirror: portrait left, right-aligned text */
+  .layout-mirror .panel-inner { grid-template-areas: 'era era' 'right left' 'foot foot'; }
+  .layout-mirror .stage-left {
+    padding-left: 0;
+    padding-right: clamp(28px, 4.5vw, 64px);
+    align-items: flex-end;
+    text-align: right;
+  }
+  .layout-mirror .headline { align-items: flex-end; }
+  .layout-mirror .controls { justify-content: flex-end; padding-right: clamp(28px, 4.5vw, 64px); }
+
+  /* burn: type over the portrait, full-bleed poster */
+  .layout-burn .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'left' 'foot'; }
+  .layout-burn .stage-right { position: absolute; inset: 0; z-index: 1; }
+  .layout-burn .cutout { width: min(66vh, 44vw); max-width: none; }
+  .layout-burn .stage-left {
+    position: relative; z-index: 3;
+    align-items: center; text-align: center;
+    padding-left: 0;
+    justify-content: center;
+    min-height: 64vh;
+  }
+  .layout-burn .headline { align-items: center; font-size: clamp(3.6rem, 11.5vw, 10.5rem); mix-blend-mode: normal; }
+  .layout-burn .controls { position: relative; z-index: 3; justify-content: center; padding-left: 0; }
+  .layout-burn .postmark { top: auto; bottom: 14%; left: 5%; }
+  .layout-burn .ticket { top: 9%; bottom: auto; left: auto; right: 4%; transform: rotate(-2.4deg); }
+
+  /* type: the word IS the poster; portrait recedes */
+  .layout-type .panel-inner { grid-template-columns: 1.35fr .65fr; }
+  .layout-type .headline { font-size: clamp(3.8rem, 12vw, 11.5rem); }
+  .layout-type .cutout { width: min(100%, 36vh); }
+
+  /* center: symmetric shrine */
+  .layout-center .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'right' 'left' 'foot'; }
+  .layout-center .stage-right { min-height: 44vh; }
+  .layout-center .cutout { width: min(46vh, 60vw); }
+  .layout-center .stage-left { align-items: center; text-align: center; padding-left: 0; }
+  .layout-center .headline { align-items: center; }
+  .layout-center .controls { justify-content: center; padding-left: 0; }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 820px) {
@@ -552,6 +596,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .cutout { width: min(72vw, 40vh); }
   #mozart .cutout { margin-left: 0; }
   #mozart .cutout2 { left: 2%; bottom: 0; width: 40%; }
+  .panel.hero .panel-inner { align-content: center; }
   .headline { font-size: clamp(3rem, 14.5vw, 5.2rem); }
   .stage-left, .era, .controls { padding-left: clamp(20px, 6vw, 34px); }
   .rail { left: 8px; }

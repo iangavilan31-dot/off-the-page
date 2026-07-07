@@ -31,7 +31,7 @@ FIGURES = {
     "dvorak": ("dvorak.jpg", "cutout", {}),
     "bolden": ("bolden.png", "clipping", {"gamma": 1.25}),
     "armstrong": ("armstrong.jpg", "cutout", {"gamma": 1.3}),
-    "smith": ("smith.jpg", "cutout", {"gamma": 2.6, "cutoff": 5}),
+    "smith": ("smith.jpg", "cutout", {"equalize": 0.55, "gamma": 1.6, "cutoff": 2}),
     "gershwin": ("gershwin.jpg", "cutout", {"gamma": 1.2}),
     "ravel": ("ravel.jpg", "cutout", {}),
     "parker": ("parker.jpg", "cutout", {"gamma": 1.5, "cutoff": 2}),
@@ -136,6 +136,9 @@ def process(name, fname, treatment, opts=None):
     if src.height > TARGET_H:
         src = src.resize((round(src.width * TARGET_H / src.height), TARGET_H), Image.LANCZOS)
     gray = src.convert("L")
+    eq = opts.get("equalize")
+    if eq:
+        gray = Image.blend(gray, ImageOps.equalize(gray), eq)
     g = opts.get("gamma")
     if g:
         gray = gray.point(lambda v: round(255 * (v / 255) ** (1 / g)))

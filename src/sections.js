@@ -66,6 +66,12 @@ function stageRight(s) {
   if (s.id === 'finale') {
     h += `<div class="finale-visual will-anim">
       <svg class="you-cut" viewBox="0 0 300 360" role="img" aria-label="An empty cut-out where the next improviser goes — you.">
+        <defs><pattern id="youdots" width="7" height="7" patternUnits="userSpaceOnUse">
+          <rect width="7" height="7" fill="#efe7d2"/>
+          <circle cx="2" cy="2" r="1.35" fill="#241f18" opacity=".55"/>
+          <circle cx="5.5" cy="5.5" r="1.35" fill="#241f18" opacity=".55"/>
+        </pattern></defs>
+        <path class="you-border" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
         <path class="you-paper" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
         <path class="you-hole" d="M40 352 C42 258 58 216 104 202 C82 180 76 140 86 110 C98 74 128 52 152 54 C182 56 206 78 214 110 C220 140 212 172 194 192 C240 206 256 260 258 352 Z"/>
         <text x="150" y="330" text-anchor="middle">YOU</text>
@@ -113,7 +119,7 @@ function duelRow(s) {
 function section(s) {
   const isHero = s.id === 'hero';
   const railW = { hero: 5, bach: 5, mozart: 5, beethoven: 5, freeze: 2, bolden: 1, record: 3, armstrong: 4, bessie: 4, crossings: 4, bebop: 5, coltrane: 5, finale: 6 }[s.id] || 4;
-  return `<section class="panel${isHero ? ' hero' : ''}" id="${s.id}" data-signature="${s.signature}" data-beat="${s.beatMs}"
+  return `<section class="panel${isHero ? ' hero' : ''}${s.layout ? ` layout-${s.layout}` : ''}" id="${s.id}" data-signature="${s.signature}" data-beat="${s.beatMs}"
       style="--field:${s.field};--inktext:${s.inkText};--railw:${railW}px;${s.accent ? `--accent:${s.accent}` : ''}" >
     <div class="rail${s.id === 'bolden' ? ' broken' : ''}" aria-hidden="true"><div class="rail-line"></div></div>
     <div class="panel-inner">

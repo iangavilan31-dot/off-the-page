@@ -44,7 +44,7 @@ export const SECTIONS = [
     portrait: { src: 'portraits/mozart.webp', alt: 'W.A. Mozart, Krafft portrait (halftone treatment)' },
     portrait2: { src: 'portraits/clementi.webp', alt: 'Muzio Clementi, Scriven engraving (halftone treatment)' },
     audio: { src: 'audio/mozart.mp3', label: 'HEAR — SONATA FACILE, K.545', credit: 'PD performance (Musopen)' },
-    ephemera: [{ type: 'ticket', text: 'HOFBURG · PRIZE: 100 DUCATS · VERDICT: DRAW' }],
+    ephemera: [{ type: 'ticket', text: 'HOFBURG · PRIZE: 100 DUCATS · VERDICT: DRAW' }, { type: 'postmark', lines: ['VIENNA', 'DEC · 1781'] }],
     beatMs: 380,
     postcard: {
       title: 'Wolfgang Amadeus Mozart · 1756–1791',
@@ -59,13 +59,14 @@ export const SECTIONS = [
   {
     id: 'beethoven',
     signature: 'flip',
+    layout: 'burn',
     field: '#C8102E', inkText: '#FFFFFF', dark: true,
     era: 'VIENNA · 1800',
     headline: ['TURN', 'IT', 'OVER.'],
     tag: 'as the story goes — he flipped Steibelt\'s music upside down.',
     portrait: { src: 'portraits/beethoven.webp', alt: 'Beethoven, Stieler portrait, 1820 (halftone treatment)' },
     audio: { src: 'audio/beethoven.mp3', label: 'HEAR — PATHÉTIQUE, OP. 13', credit: 'CC0 performance (Musopen)' },
-    ephemera: [{ type: 'ticket', text: 'AS THE STORY GOES… STEIBELT NEVER RETURNED' }],
+    ephemera: [{ type: 'ticket', text: 'WITNESS: NONE · SOURCE: RIES, 1838' }, { type: 'postmark', lines: ['VIENNA', '1800'] }],
     beatMs: 460,
     postcard: {
       title: 'Ludwig van Beethoven · 1770–1827',
@@ -80,12 +81,14 @@ export const SECTIONS = [
   {
     id: 'freeze',
     signature: 'freeze',
+    layout: 'type',
     field: '#9AA3AD', inkText: '#151A20', dark: false,
     era: 'THE CONSERVATORY ERA · 1840–1900',
     headline: ['WRITTEN.', 'ALL', 'OF IT.'],
     tag: 'canons, conservatories, cadenzas on paper. the spontaneity freezes.',
     portrait: { src: 'portraits/joachim.webp', alt: 'Joseph Joachim (halftone treatment)' },
     silent: { stamp: 'THIS SECTION IS SILENT', sub: 'on purpose.' },
+    ephemera: [{ type: 'postmark', lines: ['LEIPZIG', '1843'] }],
     beatMs: 600,
     postcard: {
       title: 'The Freeze',
@@ -106,6 +109,7 @@ export const SECTIONS = [
     tag: 'the loudest horn in New Orleans. we will never hear it.',
     portrait: { src: 'portraits/bolden.webp', alt: 'Buddy Bolden, the single surviving band photograph, c.1905', grain: true },
     silent: { stamp: 'NO RECORDING EXISTS', sub: 'and none ever will.' },
+    ephemera: [{ type: 'postmark', lines: ['NEW ORLEANS', 'c. 1900'] }],
     beatMs: 550,
     postcard: {
       title: 'Charles "Buddy" Bolden · 1877–1931',
@@ -127,6 +131,7 @@ export const SECTIONS = [
     disc: true,
     audio: { src: 'audio/livery.mp3', label: 'HEAR 1917 — LIVERY STABLE BLUES', credit: 'PD recording' },
     audio2: { src: 'audio/dippermouth.mp3', label: 'HEAR 1923 — DIPPERMOUTH BLUES', credit: 'PD recording · young Louis Armstrong, 2nd cornet' },
+    ephemera: [{ type: 'postmark', lines: ['RICHMOND, IND.', '1923'] }],
     beatMs: 350,
     postcard: {
       title: 'The First Records',
@@ -141,13 +146,14 @@ export const SECTIONS = [
   {
     id: 'armstrong',
     signature: 'scat',
+    layout: 'mirror',
     field: '#E8A33D', inkText: '#2A1D0C', dark: false,
     era: 'CHICAGO · FEB 26, 1926',
     headline: ['THE', 'SHEET', 'FELL.'],
     tag: 'as Louis told it — the lyrics dropped, so he sang without them.',
     portrait: { src: 'portraits/armstrong.webp', alt: 'Louis Armstrong (halftone treatment)' },
     audio: { src: 'audio/armstrong.mp3', label: 'HEAR 1925 — ST. LOUIS BLUES', credit: 'his horn behind Bessie Smith · PD' },
-    ephemera: [{ type: 'ticket', text: 'OKeh RECORDS · "HEEBIE JEEBIES" · TAKE KEPT' }],
+    ephemera: [{ type: 'ticket', text: 'OKeh RECORDS · "HEEBIE JEEBIES" · TAKE KEPT' }, { type: 'postmark', lines: ['CHICAGO', 'FEB · 1926'] }],
     beatMs: 300,
     postcard: {
       title: 'Louis Armstrong · 1901–1971',
@@ -162,12 +168,14 @@ export const SECTIONS = [
   {
     id: 'bessie',
     signature: 'bend',
+    layout: 'burn',
     field: '#2B3A67', inkText: '#EFE7D2', dark: true,
     era: 'NEW YORK · 1923',
     headline: ['HER', 'OWN', 'BEAT'],
     tag: '"I don\'t want no drums — I set my own beat."',
     portrait: { src: 'portraits/smith.webp', alt: 'Bessie Smith, Carl Van Vechten photograph, 1936 (halftone treatment)' },
     audio: { src: 'audio/bessie.mp3', label: 'HEAR 1923 — DOWNHEARTED BLUES', credit: 'PD recording' },
+    ephemera: [{ type: 'postmark', lines: ['NEW YORK', '1923'] }],
     beatMs: 480,
     postcard: {
       title: 'Bessie Smith · 1894?–1937',
@@ -182,7 +190,7 @@ export const SECTIONS = [
   {
     id: 'crossings',
     signature: 'cross',
-    field: '#1E2749', inkText: '#EFE7D2', dark: true,
+    field: '#22423A', inkText: '#EFE7D2', dark: true,
     era: 'THE CROSSINGS · 1893–1928',
     headline: ['TWO', 'RIVERS', 'CROSS'],
     tag: 'the conservatory starts listening to the neighborhood.',
@@ -205,12 +213,14 @@ export const SECTIONS = [
   {
     id: 'bebop',
     signature: 'staccato',
+    layout: 'mirror',
     field: '#111111', inkText: '#F2E7D3', accent: '#E8703A', dark: true,
     era: "MINTON'S PLAYHOUSE · 1940s",
     headline: ['AFTER', 'HOURS'],
     tag: 'in Harlem, after midnight, improvisation becomes the whole art form.',
     portrait: { src: 'portraits/parker.webp', alt: 'Charlie Parker, William Gottlieb photograph, 1947 (halftone treatment)' },
     silent: { stamp: 'RECORDINGS IN COPYRIGHT UNTIL 2046', sub: 'we don\'t gamble with Bird.' },
+    ephemera: [{ type: 'postmark', lines: ['HARLEM', 'AFTER MIDNIGHT'] }],
     beatMs: 190,
     postcard: {
       title: 'Charlie Parker · 1920–1955',
@@ -225,12 +235,14 @@ export const SECTIONS = [
   {
     id: 'coltrane',
     signature: 'bloom',
+    layout: 'center',
     field: '#241B2F', inkText: '#EDE6F2', dark: true,
     era: 'ENGLEWOOD CLIFFS · DEC 9, 1964',
     headline: ['BUILT', 'BY', 'EAR'],
     tag: 'one evening, no charts handed out — played as a prayer.',
     portrait: { src: 'portraits/coltrane.webp', alt: 'John Coltrane, 1963, Nationaal Archief (CC0, halftone treatment)' },
     silent: { stamp: 'IN COPYRIGHT UNTIL 2067', sub: 'seek it out. it\'s worth it.' },
+    ephemera: [{ type: 'postmark', lines: ['ENGLEWOOD CLIFFS', 'DEC · 1964'] }],
     beatMs: 650,
     postcard: {
       title: 'John Coltrane · 1926–1967',
@@ -251,13 +263,12 @@ export const SECTIONS = [
     tag: 'improvisation is not dead. it\'s waiting for you.',
     audio: { src: 'audio/bach.mp3', label: 'REPRISE — WHERE WE STARTED', credit: 'CC0 performance (Musopen)' },
     stubs: [
-      'KÖLN · JAN 24 1975 · JARRETT IMPROVISES THE BEST-SELLING SOLO PIANO ALBUM EVER',
-      'LEVIN IMPROVISES MOZART\'S CADENZAS AGAIN · THE CONSERVATORIES TEACH IT AGAIN',
+      'KÖLN · 1975 · JARRETT IMPROVISES THE BEST-SELLING SOLO PIANO ALBUM EVER',
       'STOCKHOLM · 2024 · THE HALL HANDS MONTERO A THEME. SHE PLAYS.',
-      'PAGANINI DECLINES THE VIOLA PART · 1834 — THEN SENDS 20,000 FRANCS · 1838',
+      'PAGANINI DECLINES THE VIOLA · 1834 — THEN SENDS 20,000 FRANCS · 1838',
       'CLARKE TIES BLOCH · 1919 · "I DO INDEED EXIST"',
-      'PRIMROSE CALLS BARTÓK · 1944 · THE CONCERTO OUTLIVES HIM',
     ],
+    ephemera: [{ type: 'postmark', lines: ['THE PRESENT', 'YOUR MOVE'] }],
     beatMs: 560,
     postcard: {
       title: 'The Viola Picks It Up',
