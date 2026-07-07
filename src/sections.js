@@ -66,37 +66,27 @@ function stageRight(s) {
   if (s.id === 'finale') {
     h += `<div class="finale-visual will-anim">
       <svg class="you-cut" viewBox="0 0 300 360" role="img" aria-label="An empty cut-out where the next improviser goes — you.">
-        <defs><pattern id="youdots" width="7" height="7" patternUnits="userSpaceOnUse">
-          <rect width="7" height="7" fill="#efe7d2"/>
-          <circle cx="2" cy="2" r="1.35" fill="#241f18" opacity=".55"/>
-          <circle cx="5.5" cy="5.5" r="1.35" fill="#241f18" opacity=".55"/>
-        </pattern></defs>
-        <path class="you-border" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
-        <path class="you-paper" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
-        <path class="you-hole" d="M40 352 C42 258 58 216 104 202 C82 180 76 140 86 110 C98 74 128 52 152 54 C182 56 206 78 214 110 C220 140 212 172 194 192 C240 206 256 260 258 352 Z"/>
+        <defs>
+          <pattern id="youdots" width="7" height="7" patternUnits="userSpaceOnUse">
+            <rect width="7" height="7" fill="#efe7d2"/>
+            <circle cx="2" cy="2" r="1.35" fill="#241f18" opacity=".55"/>
+            <circle cx="5.5" cy="5.5" r="1.35" fill="#241f18" opacity=".55"/>
+          </pattern>
+          <filter id="youtear" x="-6%" y="-6%" width="112%" height="112%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.013 0.021" numOctaves="2" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+          </filter>
+        </defs>
+        <g filter="url(#youtear)">
+          <path class="you-border" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
+          <path class="you-paper" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
+          <path class="you-hole" d="M40 352 C42 258 58 216 104 202 C82 180 76 140 86 110 C98 74 128 52 152 54 C182 56 206 78 214 110 C220 140 212 172 194 192 C240 206 256 260 258 352 Z"/>
+        </g>
         <text x="150" y="330" text-anchor="middle">YOU</text>
       </svg>
-      <svg class="viola" viewBox="0 0 220 560" role="img" aria-label="A viola, waiting.">
-        <path class="v-body" d="M110 196
-          C 152 196 178 210 182 244
-          C 185 272 172 292 160 306
-          C 156 311 156 320 161 326
-          C 178 344 190 366 190 402
-          C 190 466 158 506 110 506
-          C 62 506 30 466 30 402
-          C 30 366 42 344 59 326
-          C 64 320 64 311 60 306
-          C 48 292 35 272 38 244
-          C 42 210 68 196 110 196 Z"/>
-        <path class="v-neck" d="M101 60 L119 60 L117 200 L103 200 Z"/>
-        <path class="v-scroll" d="M110 62 C 96 52 92 34 104 24 C 116 14 132 22 130 34 C 128 44 116 46 112 38"/>
-        <path class="v-fboard" d="M104 200 L116 200 L114 300 L106 300 Z"/>
-        <path class="v-fhole1" d="M78 336 C 70 352 70 372 80 388 M78 336 a3.2 3.2 0 1 1 .1 0 M80 388 a3.2 3.2 0 1 0 .1 0"/>
-        <path class="v-fhole2" d="M142 336 C 150 352 150 372 140 388 M142 336 a3.2 3.2 0 1 1 .1 0 M140 388 a3.2 3.2 0 1 0 .1 0"/>
-        <path class="v-tail" d="M102 424 L118 424 L114 472 L106 472 Z"/>
-        <g class="v-strings"><line x1="106" y1="64" x2="107.5" y2="424"/><line x1="110" y1="64" x2="110" y2="424"/><line x1="114" y1="64" x2="112.5" y2="424"/></g>
-        <line class="v-bridge" x1="92" y1="400" x2="128" y2="400"/>
-      </svg>
+      <img class="viola" src="portraits/viola.webp"
+        alt="A viola — Jacob Stainer, ca. 1660 (The Met, public domain; halftone treatment)"
+        loading="lazy" decoding="async">
     </div>`;
   }
   return h;

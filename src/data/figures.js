@@ -15,6 +15,7 @@ export const SECTIONS = [
   {
     id: 'bach',
     signature: 'engrave',
+    layout: 'plate',
     field: '#E9E0CB', inkText: '#241F18', dark: false,
     era: 'POTSDAM · MAY 7, 1747',
     headline: ['THE', "KING'S", 'TRAP'],
@@ -36,6 +37,7 @@ export const SECTIONS = [
   {
     id: 'mozart',
     signature: 'duel',
+    layout: 'duel',
     field: '#A9C7D8', inkText: '#1D2730', dark: false,
     era: 'VIENNA · DEC 24, 1781',
     headline: ['THE', 'DUEL'],
@@ -190,6 +192,7 @@ export const SECTIONS = [
   {
     id: 'crossings',
     signature: 'cross',
+    layout: 'split',
     field: '#22423A', inkText: '#EFE7D2', dark: true,
     era: 'THE CROSSINGS · 1893–1928',
     headline: ['TWO', 'RIVERS', 'CROSS'],
@@ -298,6 +301,7 @@ export const CREDITS = {
     'Ravel — Bibliothèque nationale de France, 1925 (PD)',
     'Parker — William P. Gottlieb, 1947. Gottlieb placed his collection in the public domain effective Feb 16, 2010 (LoC). Publicity/privacy rights unaffected.',
     'Coltrane — Hugo van Gelderen / Anefo, 1963, Nationaal Archief (CC0)',
+    'The viola — Jacob Stainer, Absam, ca. 1660. The Metropolitan Museum of Art, Open Access (public domain)',
   ],
   audio: [
     'Livery Stable Blues — Original Dixieland Jass Band, 1917 (PD)',

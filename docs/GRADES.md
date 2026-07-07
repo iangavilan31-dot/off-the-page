@@ -27,6 +27,22 @@ Scores: D · design director **63** · E · editorial art director **66** · F �
 - Postmarks on every dated section; crossings field navy→green `#22423A` (adjacent-repeat fix); headline drop-shadows removed; Bessie portrait re-processed (equalize blend, face readable); finale you-cut now halftone-dot paper + die-cut border; stubs 6→4; beethoven ticket de-duplicated (`WITNESS: NONE — SOURCE: RIES, 1838`, moved top-right).
 - Fold pass: measured sweep of all 13 panels → every section now rests fully inside one viewport at 1440×900 (coltrane was 442px past the fold; hero's SCROLL cue and bach's needle were below it). QA 17/17.
 
-## Round 3 — 2026-07-07 (post layout-variant + fold pass) · pending
+## Round 3 — 2026-07-07 (post layout-variant + fold pass) · **MEAN 77.0 — FAIL**
 
-(to be filled when critics G/H/I return)
+| Critic | Score | Verdict core |
+|---|---|---|
+| G · design director | 73 | two-thirds of sections = same grid recolored (bach/mozart/armstrong/bessie/crossings); no typographic modulation marking written-vs-oral; armstrong collision bug |
+| H · editorial art director | 76 | armstrong audio pill clipped by postcard tab (paste-up error); coltrane type sits on the portrait with no separation; finale swaps halftone language for flat vector at the close |
+| I · TikTok creative director | 82 | hook + silence beats are screen-record material and the per-beat color cut is earned; finale is the one frame nobody records; bach/mozart/crossings = wiki-slideshow stretch; armstrong collision |
+
+**Praised (keep, do not touch):** hero cold-open; freeze/bolden silence beats ("best frame in the deck"); credits integrity; per-beat full-bleed color cut; sticker-halftone identity system.
+
+**Converged fixes for round 4:**
+1. Armstrong needle/postcard collision (introduced by the fold reflow — all three saw it).
+2. Finale: replace vector-icon language with the same halftone/archival treatment as the rest (real treated viola, grittier die-cut).
+3. Break the bach/mozart/crossings template stretch with genuinely distinct compositions; add material modulation for written-vs-oral.
+4. Coltrane: separation between headline row and portrait (legibility scrim/offset).
+
+## Round 4 — pending
+
+(to be filled when critics J/K/L return)

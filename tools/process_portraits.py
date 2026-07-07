@@ -37,6 +37,8 @@ FIGURES = {
     "parker": ("parker.jpg", "cutout", {"gamma": 1.5, "cutoff": 2}),
     "gillespie": ("gillespie.jpg", "cutout", {"gamma": 1.3}),
     "coltrane": ("coltrane.jpg", "cutout", {"gamma": 1.25}),
+    # not a portrait: the Met's Jacob Stainer viola (ca. 1660, PD) for the finale
+    "viola": ("viola.jpg", "cutout", {"equalize": 0.45, "gamma": 2.1, "cutoff": 2}),
 }
 
 
