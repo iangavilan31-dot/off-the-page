@@ -520,7 +520,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
     grid-template-areas: 'era' 'right' 'left' 'foot';
     padding-bottom: 96px;
   }
-  .stage-right { min-height: 34vh; }
+  .stage-right { min-height: 34vh; flex-direction: column; gap: 8px; }
   .cutout { width: min(72vw, 40vh); }
   .headline { font-size: clamp(3rem, 14.5vw, 5.2rem); }
   .stage-left, .era, .controls { padding-left: clamp(20px, 6vw, 34px); }
