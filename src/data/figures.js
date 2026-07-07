@@ -42,6 +42,7 @@ export const SECTIONS = [
     duelNames: ['MOZART', 'CLEMENTI'],
     tag: 'Christmas Eve: two pianists improvise for an emperor.',
     portrait: { src: 'portraits/mozart.webp', alt: 'W.A. Mozart, Krafft portrait (halftone treatment)' },
+    portrait2: { src: 'portraits/clementi.webp', alt: 'Muzio Clementi, Scriven engraving (halftone treatment)' },
     audio: { src: 'audio/mozart.mp3', label: 'HEAR — SONATA FACILE, K.545', credit: 'PD performance (Musopen)' },
     ephemera: [{ type: 'ticket', text: 'HOFBURG · PRIZE: 100 DUCATS · VERDICT: DRAW' }],
     beatMs: 380,
@@ -79,13 +80,13 @@ export const SECTIONS = [
   {
     id: 'freeze',
     signature: 'freeze',
-    field: '#9AA3AD', inkText: '#22262B', dark: false,
+    field: '#9AA3AD', inkText: '#151A20', dark: false,
     era: 'THE CONSERVATORY ERA · 1840–1900',
     headline: ['WRITTEN.', 'ALL', 'OF IT.'],
     tag: 'canons, conservatories, cadenzas on paper. the spontaneity freezes.',
     portrait: { src: 'portraits/joachim.webp', alt: 'Joseph Joachim (halftone treatment)' },
     silent: { stamp: 'THIS SECTION IS SILENT', sub: 'on purpose.' },
-    beatMs: 900,
+    beatMs: 600,
     postcard: {
       title: 'The Freeze',
       facts: [
@@ -105,7 +106,7 @@ export const SECTIONS = [
     tag: 'the loudest horn in New Orleans. we will never hear it.',
     portrait: { src: 'portraits/bolden.webp', alt: 'Buddy Bolden, the single surviving band photograph, c.1905', grain: true },
     silent: { stamp: 'NO RECORDING EXISTS', sub: 'and none ever will.' },
-    beatMs: 800,
+    beatMs: 550,
     postcard: {
       title: 'Charles "Buddy" Bolden · 1877–1931',
       facts: [
@@ -167,7 +168,7 @@ export const SECTIONS = [
     tag: '"I don\'t want no drums — I set my own beat."',
     portrait: { src: 'portraits/smith.webp', alt: 'Bessie Smith, Carl Van Vechten photograph, 1936 (halftone treatment)' },
     audio: { src: 'audio/bessie.mp3', label: 'HEAR 1923 — DOWNHEARTED BLUES', credit: 'PD recording' },
-    beatMs: 620,
+    beatMs: 480,
     postcard: {
       title: 'Bessie Smith · 1894?–1937',
       facts: [
@@ -230,7 +231,7 @@ export const SECTIONS = [
     tag: 'one evening, no charts handed out — played as a prayer.',
     portrait: { src: 'portraits/coltrane.webp', alt: 'John Coltrane, 1963, Nationaal Archief (CC0, halftone treatment)' },
     silent: { stamp: 'IN COPYRIGHT UNTIL 2067', sub: 'seek it out. it\'s worth it.' },
-    beatMs: 1000,
+    beatMs: 650,
     postcard: {
       title: 'John Coltrane · 1926–1967',
       facts: [
@@ -275,6 +276,7 @@ export const CREDITS = {
   images: [
     'Bach — Elias Gottlob Haussmann, 1746 (PD, Wikimedia Commons)',
     'Mozart — Barbara Krafft, 1819 (PD, Wikimedia Commons)',
+    'Clementi — Edward Scriven engraving (PD, Wikimedia Commons)',
     'Beethoven — Joseph Karl Stieler, 1820 (PD, Wikimedia Commons)',
     'Joachim — Rijksmuseum, CC0',
     'Bolden — the single surviving band photograph, c.1905 (PD-US, Wikimedia Commons)',

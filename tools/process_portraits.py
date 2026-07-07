@@ -25,6 +25,7 @@ ANGLE = 45
 FIGURES = {
     "bach": ("bach.jpg", "cutout", {}),
     "mozart": ("mozart.jpg", "cutout", {}),
+    "clementi": ("clementi.png", "cutout", {"gamma": 0.9, "crop": (0.05, 0.0, 0.95, 0.62)}),
     "beethoven": ("beethoven.jpg", "cutout", {}),
     "joachim": ("joachim.jpg", "cutout", {}),
     "dvorak": ("dvorak.jpg", "cutout", {}),
@@ -128,6 +129,10 @@ def process(name, fname, treatment, opts=None):
     opts = opts or {}
     src = Image.open(SRC / fname)
     src = ImageOps.exif_transpose(src)
+    c = opts.get("crop")
+    if c:
+        w, h = src.size
+        src = src.crop((round(c[0]*w), round(c[1]*h), round(c[2]*w), round(c[3]*h)))
     if src.height > TARGET_H:
         src = src.resize((round(src.width * TARGET_H / src.height), TARGET_H), Image.LANCZOS)
     gray = src.convert("L")

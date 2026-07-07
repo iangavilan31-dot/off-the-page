@@ -164,8 +164,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 
 .cutout {
   position: relative;
-  width: min(100%, 46vh);
-  max-width: 520px;
+  width: min(100%, 58vh);
+  max-width: 620px;
   filter: drop-shadow(0 22px 34px rgba(0,0,0,.38));
 }
 .cutout img { width: 100%; height: auto; }
@@ -182,37 +182,36 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   filter: drop-shadow(0 14px 22px rgba(0,0,0,.4));
   transform: rotate(3deg);
 }
+/* the duel: Clementi squares off from the left, lower, tilted at Mozart */
+#mozart .cutout2 { right: auto; left: -4%; bottom: 2%; width: 46%; transform: rotate(-4deg); }
+#mozart .cutout { margin-left: 18%; }
 
-/* spinning 78 disc (record section) */
+/* spinning 78 disc (record section) — matte shellac, arced label type */
 .disc {
-  width: min(66vw, 46vh);
+  width: min(66vw, 52vh);
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, var(--paper) 0 17%, #1c1713 17.5% 100%);
+  background: radial-gradient(circle at 50% 50%, var(--paper) 0 17%, #1c1713 17.5% 100%);
   position: relative;
-  box-shadow: 0 22px 40px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.06);
+  box-shadow: 0 22px 40px rgba(0,0,0,.45);
 }
 .disc::before {
   content: '';
-  position: absolute; inset: 6%;
+  position: absolute; inset: 5%;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 5px, rgba(255,255,255,.045) 5px 6px);
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 5px, rgba(255,255,255,.035) 5px 6px);
 }
 .disc-label {
-  position: absolute; inset: 33%;
+  position: absolute; inset: 30%;
   border-radius: 50%;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  color: var(--ink);
   background: var(--paper);
-  font-size: clamp(8px, 1vw, 11px);
-  letter-spacing: .18em;
-  font-weight: 700;
-  line-height: 1.7;
-  padding: 8%;
+  border: 1px solid rgba(36,31,24,.5);
 }
+.disc-label svg { width: 100%; height: 100%; }
+.disc-label .arc-text { font-family: var(--sans); font-weight: 700; font-size: 7.2px; letter-spacing: .22em; fill: var(--ink); }
+.disc-label .flat-text { font-family: var(--headline); font-size: 11px; letter-spacing: .12em; fill: var(--ink); }
+.disc-label .sub-text { font-family: var(--sans); font-weight: 700; font-size: 5.6px; letter-spacing: .18em; fill: var(--ink); opacity: .8; }
+.disc-label .spindle { fill: var(--ink); }
 
 /* ---------- ephemera ---------- */
 
@@ -353,6 +352,10 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   width: min(340px, 78vw);
   perspective: 1200px;
 }
+/* hand-placed feel: the tab never sits at exactly the same angle twice */
+.panel:nth-of-type(odd) .postcard { transform: rotate(-1.4deg); bottom: clamp(16px, 3vw, 44px); }
+.panel:nth-of-type(even) .postcard { transform: rotate(1.2deg); right: clamp(20px, 3.4vw, 52px); }
+.panel:nth-of-type(3n) .postcard { transform: rotate(2.1deg); }
 .postcard-inner {
   position: relative;
   transform-style: preserve-3d;
@@ -493,22 +496,47 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 /* ---------- credits ---------- */
 
 .credits {
+  position: relative;
   background: #171412;
   color: #cfc6b4;
   padding: clamp(40px, 7vw, 90px) clamp(20px, 6vw, 90px);
   font-size: 13px;
   line-height: 1.75;
 }
+.credits::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.3px);
+  background-size: 15px 15px;
+  pointer-events: none;
+}
+.credits > * { position: relative; }
 .credits h2 {
   font-family: var(--headline);
   font-weight: 400;
-  letter-spacing: .1em;
-  color: #efe7d2;
+  letter-spacing: .08em;
+  background: var(--paper);
+  color: var(--ink);
+  display: inline-block;
+  padding: .25em .6em;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
   font-size: clamp(1.4rem, 3vw, 2.2rem);
-  margin-bottom: .6em;
+  margin-bottom: .8em;
 }
 .credits .intro { max-width: 74ch; font-family: var(--serif); font-style: italic; margin-bottom: 2em; }
-.credits h3 { letter-spacing: .28em; font-size: 11px; margin: 1.8em 0 .6em; color: #efe7d2; }
+.credits h3 {
+  letter-spacing: .28em;
+  font-size: 10.5px;
+  margin: 2em 0 .8em;
+  color: var(--ink);
+  background: var(--paper);
+  display: inline-block;
+  padding: .5em .9em;
+  border: 1px solid rgba(36,31,24,.5);
+  transform: rotate(.8deg);
+  font-weight: 700;
+}
 .credits li { list-style: none; opacity: .82; }
 .credits .fin { margin-top: 3em; letter-spacing: .2em; font-size: 11px; opacity: .65; }
 
@@ -522,6 +550,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   }
   .stage-right { min-height: 34vh; flex-direction: column; gap: 8px; }
   .cutout { width: min(72vw, 40vh); }
+  #mozart .cutout { margin-left: 0; }
+  #mozart .cutout2 { left: 2%; bottom: 0; width: 40%; }
   .headline { font-size: clamp(3rem, 14.5vw, 5.2rem); }
   .stage-left, .era, .controls { padding-left: clamp(20px, 6vw, 34px); }
   .rail { left: 8px; }

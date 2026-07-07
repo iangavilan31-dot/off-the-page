@@ -44,7 +44,14 @@ function postcard(s) {
 function stageRight(s) {
   if (s.disc) {
     return `<div class="disc will-anim" aria-hidden="true">
-      <div class="disc-label">GENNETT<br>·<br>RICHMOND, IND.<br>1923</div>
+      <div class="disc-label"><svg viewBox="0 0 100 100">
+        <defs><path id="arc-top" d="M 14 54 A 36 36 0 1 1 86 54"/><path id="arc-bot" d="M 20 58 A 30 30 0 0 0 80 58"/></defs>
+        <text class="arc-text"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">KING OLIVER'S CREOLE JAZZ BAND</textPath></text>
+        <text class="flat-text" x="50" y="50" text-anchor="middle">GENNETT</text>
+        <text class="sub-text" x="50" y="60" text-anchor="middle">RICHMOND, IND. · 1923</text>
+        <text class="sub-text"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">DIPPERMOUTH BLUES</textPath></text>
+        <circle class="spindle" cx="50" cy="70" r="1.6"/>
+      </svg></div>
     </div>`;
   }
   let h = '';
