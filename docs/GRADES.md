@@ -104,6 +104,24 @@ Scores: D · design director **63** · E · editorial art director **66** · F �
 4. **Freeze tintype floats** (T): now a hung engraved frame.
 5. **Credits wall** (S+T): two columns with hairline rules.
 
-## Round 8 — pending
+## Round 8 — 2026-07-07 (post two-era typography) · **MEAN 77.0 — FAIL**
 
-(to be filled when critics V/W/X return)
+| Critic | Score | Verdict core |
+|---|---|---|
+| V · design director | 78 | freeze content-form unity is the standout; **typography DOES shift with the era** (Bach serif slab / Beethoven reversed serif / Coltrane geometric); but the cream card + eyebrow + date-stamp + facts-toggle unchanged across 2/3 → back half reads as one slide recolored; only 2 structural departures |
+| W · editorial art director | 77 | "typographic voice actually shifts with era — chapter-by-chapter art direction, the thing most sites fake"; docked for the Coltrane headline-over-portrait collision, the Armstrong dead seesaw, and the postmark repeating as wallpaper 8-9× |
+| X · TikTok creative director | 76 | silence + copyright-countdown beats screen-record-worthy; but same skeleton (eyebrow/headline/tag/facts-button) drones by slide 4; finale still lands soft for a hype edit |
+
+**Confirmed resolved:** the era-typography works (all three said so) — the seven-round "nothing signals the century" ceiling is closed.
+
+**Converged fixes (all shipped, commit `13e75a1`):** the new ceiling was the chrome kit reading as one overlay on every section →
+1. postmark date-roundel now recurs at its own scale/angle/corner per section, dropped from Armstrong + Finale (W's "wallpaper").
+2. facts tab moves corner to corner (left where no HEAR needle sits) instead of anchoring bottom-right on all 13.
+3. cream caption tilt/offset varies section to section.
+4. Coltrane collision (W, and print critics every round): headline no longer crosses the portrait — rebuilt as a reverent stacked icon, type in clear air below.
+5. Armstrong dead seesaw (W): bigger figure + headline close the empty corners.
+6. Freeze triple-nested frame (W) → one clean keyline.
+
+## Round 9 — pending
+
+(to be filled when critics Y/Z/AA return)
