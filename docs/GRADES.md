@@ -57,6 +57,22 @@ Scores: D · design director **63** · E · editorial art director **66** · F �
 3. **Matting** (K): bach gets a torn hem instead of the flat machine cut; bessie's spur severed (morphological open + largest component).
 4. **Chrome predictability** (J+L): postmarks/tags no longer pin to the same spot every section.
 
-## Round 5 — pending
+## Round 5 — 2026-07-07 (post visualized-silence + finale-payoff) · **MEAN 79.0 — FAIL**
 
-(to be filled when critics M/N/O return)
+| Critic | Score | Verdict core |
+|---|---|---|
+| M · design director | 75 | system disciplined + smart chromatic sequencing, but card template repeats too literally; coltrane headline collides w/ collar + stray rule cuts the tag; finale scatters like post-its; mobile hero 2/3 dead |
+| N · editorial art director | 83 | print-literate, honest sourcing, compositions genuinely rotate; docked for coltrane collision ("the one spread I'd send back"), burn/knockout reused beethoven→bessie, bolden tag restates its headline, hero void reads unfinished |
+| O · TikTok creative director | 79 | silence beats directed not captioned, beethoven+coltrane over-portrait type is screen-record bait; but template calcifies mid-scroll; finale's flat YOU silhouette is the cheapest asset right at the peak |
+
+**Converged fixes (all shipped, commit `39c1312`) — the finale was the ceiling every round:**
+1. **Finale** (K r4, M+O r5): killed the avatar-reading silhouette. The title made literal — real halftone viola beside an EMPTY music stand (no sheet = off the page); continuations become a clipped ticket-stack; composed two-column poster.
+2. **Coltrane collision** (M+N): stamp → solid pasted label (no deckle bleed-through); portrait smaller + raised. Kept the over-portrait headline O praised.
+3. **Bessie** (N): off burn → new `bleed` layout (oversized portrait breaks the right frame) so the knockout device isn't used twice.
+4. **Bolden** (N): tag `THE CYLINDER IS A RUMOR`, no longer echoing the headline.
+5. **Hero void** (M+N): headline mass centered in the field, desktop + mobile.
+6. Mobile finale headline collision fixed.
+
+## Round 6 — pending
+
+(to be filled when critics P/Q/R return)
