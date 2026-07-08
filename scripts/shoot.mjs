@@ -7,7 +7,8 @@ import { mkdirSync } from 'fs';
 const ids = process.argv.slice(2);
 mkdirSync('docs/shots', { recursive: true });
 
-const browser = await chromium.launch({ headless: false });
+// Ian watches captures on his vertical monitor (DISPLAY2, origin -1080,-578).
+const browser = await chromium.launch({ headless: false, args: ['--window-position=-1080,-578'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto('http://localhost:5128', { waitUntil: 'networkidle' });
 await page.waitForTimeout(1200);

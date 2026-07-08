@@ -605,24 +605,26 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .layout-type .panel-inner { grid-template-columns: 1.35fr .65fr; }
   .layout-type .headline { font-size: clamp(3.8rem, 12vw, 11.5rem); }
   .layout-type .stage-right { align-items: center; }
+  /* one clean keyline frame — matches the single-cutout logic used everywhere */
   .layout-type .cutout {
-    width: min(84%, 28vh);
-    padding: 16px; background: rgba(255,255,255,.04);
-    border: 1.5px solid currentColor; outline: 1px solid currentColor; outline-offset: 5px;
+    width: min(80%, 26vh);
+    padding: 14px; background: rgba(255,255,255,.045);
+    border: 1.5px solid currentColor;
     filter: none;
   }
 
-  /* center: symmetric shrine — portrait is an absolute backdrop so the whole
-     composition always rests inside one viewport; the type anchors at the base */
-  .layout-center .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'right' 'left' 'foot'; }
-  .layout-center .stage-right { position: absolute; inset: 4vh 0 0; z-index: 1; align-items: flex-start; min-height: 0; }
-  .layout-center .cutout { width: min(50vh, 40vw); }
+  /* center: a reverent icon — portrait up top in clear air, the title and its
+     honesty stamp stacked beneath. nothing crosses the figure (A Love Supreme). */
+  .layout-center .panel-inner {
+    grid-template-columns: 1fr; grid-template-rows: auto auto auto auto;
+    grid-template-areas: 'era' 'right' 'left' 'foot';
+    align-content: center; gap: clamp(10px, 2vh, 22px);
+  }
+  .layout-center .era { text-align: center; padding-left: 0; }
+  .layout-center .stage-right { min-height: 0; }
+  .layout-center .cutout { width: min(37vh, 30vw); }
   .layout-center .stage-left {
-    position: relative; z-index: 3;
-    margin-top: auto;
-    align-items: center; text-align: center;
-    padding-left: 0;
-    gap: 14px;
+    align-items: center; text-align: center; padding-left: 0; gap: 12px;
   }
   .layout-center .headline {
     align-items: center;
@@ -630,6 +632,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
     column-gap: .3em;
     font-size: clamp(3rem, 7.5vw, 7rem);
   }
+  .layout-center .stamp { margin: 0 auto; }
   .layout-center .controls { justify-content: center; padding-left: 0; }
 
   /* duel: two heads face off from opposite edges, staggered on a diagonal; the
@@ -688,10 +691,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   #finale .headline { font-size: clamp(3.2rem, 8.5vw, 7rem); }
   #finale .stage-right { align-items: center; }
 
-  /* coltrane: keep the type over the portrait (the scroll-stopper), but the
-     stamp drops to a solid pasted label so it never fights the deckle edge */
-  .layout-center .cutout { width: min(46vh, 34vw); }
-  .layout-center .stage-right { inset: 2vh 0 auto; height: min(58vh, 62vw); }
+  /* coltrane: the honesty stamp is a solid pasted label on the open field */
   #coltrane .stamp { background: var(--paper); color: var(--ink); border-color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
   #coltrane .stamp span { color: var(--ink); }
 
@@ -704,12 +704,41 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .layout-bleed .stage-left { position: relative; z-index: 3; justify-content: center; }
   .layout-bleed .postmark { top: 8%; left: auto; right: 40vw; }
 
-  /* hand-placed chrome: no two sections pin their ephemera in the same spot */
+  /* ---- de-uniformed chrome: the kit is one vocabulary, never one stamp ----
+     Critics read the identical postmark / cream card / facts-tab in the same
+     spot on every screen as wallpaper. So each recurs at its own scale, angle
+     and corner — a hand-set masthead, not a template overlay. */
+
+  /* the date roundel: strong scale + position variance, dropped from two beats */
   #freeze .cutout { width: min(100%, 30vh); }
-  #bolden .postmark { top: auto; bottom: 12%; left: 6%; }
-  #record .postmark { left: auto; right: 5%; top: 9%; }
-  #armstrong .postmark { top: auto; bottom: 20%; left: 4%; }
-  .panel:nth-of-type(even) .tag { transform: rotate(1.3deg); }
+  #bach .postmark { top: 7%; left: 2%; width: 90px; transform: rotate(-14deg); }
+  #mozart .postmark { top: 5%; left: 3%; width: 118px; transform: rotate(6deg); }
+  #bolden .postmark { top: auto; bottom: 11%; left: 5%; width: 96px; transform: rotate(8deg); }
+  #record .postmark { left: auto; right: 5%; top: 9%; width: 128px; transform: rotate(-7deg); }
+  #armstrong .postmark { display: none; }              /* let the figure own the field */
+  /* kill the seesaw: bigger figure + bigger headline close the empty corners */
+  #armstrong .cutout { width: min(64vh, 42vw); }
+  #armstrong .headline { font-size: clamp(3.6rem, 9.2vw, 8.4rem); }
+  #armstrong .stage-left { justify-content: center; }
+  #crossings .postmark { top: 8%; right: 3%; left: auto; width: 84px; transform: rotate(11deg); }
+  #bebop .postmark { top: auto; bottom: 24%; left: 52%; width: 90px; transform: rotate(-6deg); }
+  #coltrane .postmark { top: 11%; left: 7%; width: 104px; transform: rotate(-4deg); }
+  #finale .postmark { display: none; }                 /* the viola carries it */
+
+  /* the cream caption: tilt and offset shift section to section */
+  .panel:nth-of-type(3n) .tag { transform: rotate(1.4deg); }
+  .panel:nth-of-type(4n) .tag { transform: rotate(-2.2deg) translateX(6px); }
+  #bolden .tag, #bessie .tag { box-shadow: 4px 5px 0 rgba(0,0,0,.28); }
+  #bolden .stamp { margin-top: 10px; }
+
+  /* the facts tab moves corner to corner instead of anchoring bottom-right on
+     all thirteen — but only lands left where no HEAR needle sits there */
+  #beethoven .postcard, #freeze .postcard, #bolden .postcard,
+  #bebop .postcard, #coltrane .postcard {
+    right: auto; left: clamp(20px, 4vw, 56px);
+  }
+  #bach .postcard .pc-front, #mozart .postcard .pc-front, #freeze .postcard .pc-front,
+  #beethoven .postcard .pc-front { letter-spacing: .12em; }
 }
 
 /* ---------- responsive ---------- */

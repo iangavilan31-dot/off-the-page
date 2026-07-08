@@ -3,7 +3,7 @@
 // Visible page (hidden tabs freeze rAF). Reuses the running :5128 server.
 import { chromium } from 'playwright';
 
-const browser = await chromium.launch({ headless: false });
+const browser = await chromium.launch({ headless: false, args: ['--window-position=-1080,-578'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto('http://localhost:5128', { waitUntil: 'networkidle' });
 await page.waitForTimeout(1000);
