@@ -43,6 +43,20 @@ Scores: D · design director **63** · E · editorial art director **66** · F �
 3. Break the bach/mozart/crossings template stretch with genuinely distinct compositions; add material modulation for written-vs-oral.
 4. Coltrane: separation between headline row and portrait (legibility scrim/offset).
 
-## Round 4 — pending
+## Round 4 — 2026-07-07 (post finale-viola + era-layouts) · **MEAN 80.3 — FAIL**
 
-(to be filled when critics J/K/L return)
+| Critic | Score | Verdict core |
+|---|---|---|
+| J · design director | 77 | craft cohesive + every frame a legible poster, but bach/freeze/bolden/armstrong/record still one slide recolored; form never evolves across 280 yrs; mobile is reflow not redesign |
+| K · editorial art director | 82 | disciplined ephemera kit + real content-form thinking (silent freeze, split crossings, record label); knocked down by bach's flat knockout hem + bessie's stray spur + a finale that goes limp |
+| L · TikTok creative director | 82 | silence beats are the hook, duel + beethoven are scroll-stoppers, thesis closes the loop; but caption grammar repeats 14×, freeze doesn't LOOK quieter, finale is flat silhouette + clip-art |
+
+**Converged fixes for round 5 (all shipped, commit `84ce626`):**
+1. **Finale** (K+L): empty YOU cutout at full portrait scale + real halftone viola (Met Stainer), four citations pinned around it as ephemera, headline crosses the base — a composed payoff, not a corner list.
+2. **Freeze looks silent** (L): headline ink drains to hollow outline; postmark removed; portrait dimmed — silence shown, not captioned.
+3. **Matting** (K): bach gets a torn hem instead of the flat machine cut; bessie's spur severed (morphological open + largest component).
+4. **Chrome predictability** (J+L): postmarks/tags no longer pin to the same spot every section.
+
+## Round 5 — pending
+
+(to be filled when critics M/N/O return)
