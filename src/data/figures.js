@@ -223,7 +223,7 @@ export const SECTIONS = [
     tag: 'in Harlem, after midnight, improvisation becomes the whole art form.',
     portrait: { src: 'portraits/parker.webp', alt: 'Charlie Parker, William Gottlieb photograph, 1947 (halftone treatment)' },
     silent: { stamp: 'RECORDINGS IN COPYRIGHT UNTIL 2046', sub: 'we don\'t gamble with Bird.' },
-    ephemera: [{ type: 'postmark', lines: ['HARLEM', 'AFTER MIDNIGHT'] }],
+    ephemera: [{ type: 'postmark', lines: ['HARLEM', 'MIDNIGHT'] }],
     beatMs: 190,
     postcard: {
       title: 'Charlie Parker · 1920–1955',
@@ -245,7 +245,7 @@ export const SECTIONS = [
     tag: 'one evening, no charts handed out — played as a prayer.',
     portrait: { src: 'portraits/coltrane.webp', alt: 'John Coltrane, 1963, Nationaal Archief (CC0, halftone treatment)' },
     silent: { stamp: 'IN COPYRIGHT UNTIL 2067', sub: 'seek it out. it\'s worth it.' },
-    ephemera: [{ type: 'postmark', lines: ['ENGLEWOOD CLIFFS', 'DEC · 1964'] }],
+    ephemera: [{ type: 'postmark', lines: ['ENGLEWOOD', 'DEC 1964'] }],
     beatMs: 650,
     postcard: {
       title: 'John Coltrane · 1926–1967',
