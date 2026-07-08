@@ -89,6 +89,21 @@ Scores: D · design director **63** · E · editorial art director **66** · F �
 3. **Cutout craft** (Q): clementi's ragged mask cleaned (morphological close) so the die-cut reads clean beside Mozart.
 4. **Bessie** (R): recropped to lead with her face, not her hand; bleed anchors to the top.
 
-## Round 7 — pending
+## Round 7 — 2026-07-07 (post era-halftone + single-hero finale) · **MEAN 77.3 — FAIL**
 
-(to be filled when critics S/T/U return)
+| Critic | Score | Verdict core |
+|---|---|---|
+| S · design director | 76 | cohesive kit + sharp copy, but composition templated 2/3 of the run AND "no typographic or image-treatment modulation by era — 1747 Bach uses the identical gothic + halftone as 1940s bebop" (the dot-grading was invisible to the eye); credits = plain text dump; native scrollbar visible |
+| T · editorial art director | 77 | real poster discipline + honest voice + finale rhymes the hero; docked for the postmark circle CLIPPING its text (bebop/coltrane), the dead-symmetric Duel, the unanchored Freeze tintype, and the credits recordings wall |
+| U · TikTok creative director | 79 | color hard-cuts + silence beats + record/crossings frames land; Armstrong→Bessie same recipe; tap-to-hear "breaks the TikTok premise" (rejected — goal-locked Pudding discipline); finale lands soft for a hype edit |
+
+**Converged fixes (all shipped, commit `8610acc`):**
+1. **The ceiling — "nothing signals the century"** (S, and every design-director round): the dot-grading was too subtle, so the fix is the TYPEFACE. Two-era system — engraving Didone (Playfair 900) for the notated/classical world (Bach/Mozart/Beethoven/Freeze), bold gothic (Anton) for the vernacular from Dvořák's 1893 hinge on. The type now carries the century and the thesis.
+2. **Postmark clips its text** (T): bigger ring + smaller type + shortened the two long labels.
+3. **Duel dead-symmetric** (T): staggered diagonal; centered title block; CLEMENTI no longer under the portrait.
+4. **Freeze tintype floats** (T): now a hung engraved frame.
+5. **Credits wall** (S+T): two columns with hairline rules.
+
+## Round 8 — pending
+
+(to be filled when critics V/W/X return)
