@@ -64,25 +64,28 @@ function stageRight(s) {
       <img src="${s.portrait2.src}" alt="${esc(s.portrait2.alt)}" loading="lazy" decoding="async"></figure>`;
   }
   if (s.id === 'finale') {
+    // the title made literal: the real instrument beside an EMPTY stand — no
+    // sheet on it. off the page. your move.
     h += `<div class="finale-visual will-anim">
-      <svg class="you-cut" viewBox="0 0 300 360" role="img" aria-label="An empty cut-out where the next improviser goes — you.">
+      <svg class="stand" viewBox="0 0 300 470" role="img" aria-label="An empty music stand — no sheet on the desk. Off the page.">
         <defs>
           <pattern id="youdots" width="7" height="7" patternUnits="userSpaceOnUse">
             <rect width="7" height="7" fill="#efe7d2"/>
-            <circle cx="2" cy="2" r="1.35" fill="#241f18" opacity=".55"/>
-            <circle cx="5.5" cy="5.5" r="1.35" fill="#241f18" opacity=".55"/>
+            <circle cx="2" cy="2" r="1.35" fill="#241f18" opacity=".5"/>
+            <circle cx="5.5" cy="5.5" r="1.35" fill="#241f18" opacity=".5"/>
           </pattern>
-          <filter id="youtear" x="-6%" y="-6%" width="112%" height="112%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.013 0.021" numOctaves="2" seed="7" result="n"/>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
-          </filter>
         </defs>
-        <g filter="url(#youtear)">
-          <path class="you-border" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
-          <path class="you-paper" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
-          <path class="you-hole" d="M40 352 C42 258 58 216 104 202 C82 180 76 140 86 110 C98 74 128 52 152 54 C182 56 206 78 214 110 C220 140 212 172 194 192 C240 206 256 260 258 352 Z"/>
+        <g class="stand-legs">
+          <path d="M150 300 L96 452"/><path d="M150 300 L150 460"/><path d="M150 300 L204 452"/>
         </g>
-        <text x="150" y="248" text-anchor="middle">YOU</text>
+        <rect class="stand-stem" x="144" y="120" width="12" height="186"/>
+        <circle class="stand-collar" cx="150" cy="300" r="9"/>
+        <g class="stand-desk">
+          <path class="stand-fill" d="M60 96 L240 62 L245 96 L65 130 Z"/>
+          <path class="stand-lip" d="M62 128 L244 94 L247 108 L65 142 Z"/>
+          <path class="stand-bar" d="M150 96 L150 128"/>
+        </g>
+        <text class="stand-note" x="150" y="196" text-anchor="middle">YOUR MOVE</text>
       </svg>
       <img class="viola" src="portraits/viola.webp"
         alt="A viola — Jacob Stainer, ca. 1660 (The Met, public domain; halftone treatment)"

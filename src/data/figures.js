@@ -110,7 +110,7 @@ export const SECTIONS = [
     headline: ['NO', 'RECORDING', 'EXISTS'],
     tag: 'the loudest horn in New Orleans. we will never hear it.',
     portrait: { src: 'portraits/bolden.webp', alt: 'Buddy Bolden, the single surviving band photograph, c.1905', grain: true },
-    silent: { stamp: 'NO RECORDING EXISTS', sub: 'and none ever will.' },
+    silent: { stamp: 'THE CYLINDER IS A RUMOR', sub: 'said to exist — never found.' },
     ephemera: [{ type: 'postmark', lines: ['NEW ORLEANS', 'c. 1900'] }],
     beatMs: 550,
     postcard: {
@@ -170,7 +170,7 @@ export const SECTIONS = [
   {
     id: 'bessie',
     signature: 'bend',
-    layout: 'burn',
+    layout: 'bleed',
     field: '#2B3A67', inkText: '#EFE7D2', dark: true,
     era: 'NEW YORK · 1923',
     headline: ['HER', 'OWN', 'BEAT'],

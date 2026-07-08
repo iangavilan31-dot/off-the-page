@@ -418,12 +418,18 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 
 .panel.hero .panel-inner {
   grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
   grid-template-areas: 'era' 'left' 'foot';
-  place-items: start center;
+  place-items: center;
+  align-content: stretch;
 }
 /* hero has no portrait; its empty stage would otherwise auto-place into an
    implicit row and push the scroll cue below the fold */
 .panel.hero .stage-right { display: none; }
+/* the headline mass sits centered in the field, not pinned to the top —
+   the note rides just under it so the poster has no dead middle */
+.panel.hero .stage-left { justify-content: center; }
+.panel.hero .controls { align-self: start; margin-top: -2vh; }
 .panel.hero .stage-left { align-items: center; text-align: center; padding-left: 0; }
 .panel.hero .headline { align-items: center; font-size: clamp(4.4rem, min(15.5vw, 21vh), 15rem); }
 .panel.hero .era { padding-left: 0; justify-self: center; }
@@ -468,27 +474,29 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .stub:nth-child(odd) { transform: rotate(-1.3deg); }
 .stub:nth-child(even) { transform: rotate(1.1deg); margin-left: 1.4em; }
 
-.finale-visual { position: relative; display: flex; align-items: flex-end; }
-.you-cut {
-  width: min(56vw, 300px);
-  filter: drop-shadow(0 18px 30px rgba(0,0,0,.25));
+.finale-visual { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: min(2vw, 20px); }
+/* the empty music stand — the page, blank */
+.stand { width: min(34vw, 250px); filter: drop-shadow(0 16px 26px rgba(0,0,0,.22)); }
+.stand-fill, .stand-lip { fill: url(#youdots); stroke: #f5f0e4; stroke-width: 7; stroke-linejoin: round; }
+.stand-stem { fill: url(#youdots); stroke: #f5f0e4; stroke-width: 6; }
+.stand-collar { fill: url(#youdots); stroke: #f5f0e4; stroke-width: 5; }
+.stand-legs path { fill: none; stroke: var(--inktext); stroke-width: 9; stroke-linecap: round; }
+.stand-bar { fill: none; stroke: var(--inktext); stroke-width: 5; }
+.stand-note {
+  font-family: var(--headline);
+  font-size: 21px;
+  letter-spacing: 3px;
+  fill: var(--inktext);
+  transform: rotate(-9deg);
+  transform-origin: 150px 90px;
 }
 /* the real thing: Met's Jacob Stainer viola (ca. 1660, PD), halftone-treated
    like every other clipping on the page */
 .viola {
-  width: min(17vw, 150px);
-  margin-left: -46px;
+  width: min(20vw, 190px);
   margin-bottom: 4px;
-  filter: drop-shadow(0 10px 18px rgba(0,0,0,.22));
-}
-.you-cut .you-hole { fill: var(--field); }
-.you-cut .you-paper { fill: url(#youdots); }
-.you-cut .you-border { fill: none; stroke: #f5f0e4; stroke-width: 9; }
-.you-cut text {
-  font-family: var(--headline);
-  font-size: 30px;
-  letter-spacing: 4px;
-  fill: var(--inktext);
+  transform: rotate(4deg);
+  filter: drop-shadow(0 12px 22px rgba(0,0,0,.26));
 }
 
 /* ---------- credits ---------- */
@@ -637,22 +645,34 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .layout-split .scrap { top: auto; bottom: 8%; left: 3.5%; right: auto; max-width: 30ch; }
   .layout-split .postmark { left: auto; right: 3%; top: 8%; }
 
-  /* finale: the payoff poster — the empty cutout at full portrait scale,
-     the citations pinned around it like ephemera, the ask over the top */
-  #finale .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'left' 'foot'; }
-  #finale .stage-right { position: absolute; inset: 4vh 0 0; z-index: 1; align-items: flex-start; min-height: 0; }
-  #finale .finale-visual { align-items: flex-end; }
-  #finale .you-cut { width: min(52vh, 38vw); }
-  #finale .viola { width: min(20vh, 160px); margin-left: -6vh; }
-  #finale .stage-left { z-index: 3; margin-top: auto; align-items: center; text-align: center; padding-left: 0; gap: 14px; }
-  #finale .headline { align-items: center; flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: .32em; font-size: clamp(3rem, 7.2vw, 6.8rem); }
-  #finale .controls { justify-content: center; padding-left: 0; }
-  #finale .stub-wall { position: static; max-width: none; }
-  #finale .stub { position: absolute; z-index: 3; max-width: 26ch; margin-left: 0; }
-  #finale .stub:nth-child(1) { left: 4%; top: 22%; transform: rotate(-3deg); }
-  #finale .stub:nth-child(2) { right: 3.5%; top: 27%; transform: rotate(2.2deg); }
-  #finale .stub:nth-child(3) { left: 5.5%; top: 42%; transform: rotate(1.6deg); }
-  #finale .stub:nth-child(4) { right: 5%; top: 47%; transform: rotate(-2deg); }
+  /* finale: a composed two-column poster — the argument (headline, the ask, the
+     four continuations clipped together) faces the payoff object (blank stand +
+     the real instrument). balanced, not scattered. */
+  #finale .stage-left { justify-content: center; gap: clamp(14px, 2.4vh, 26px); }
+  #finale .headline { font-size: clamp(3rem, 8vw, 6.6rem); }
+  #finale .stage-right { align-items: flex-end; }
+  #finale .stub-wall { gap: 0; }
+  #finale .stub { max-width: 40ch; position: relative; }
+  #finale .stub:nth-child(1) { transform: rotate(-1.4deg); margin-left: 0; z-index: 4; }
+  #finale .stub:nth-child(2) { transform: rotate(1deg); margin: -4px 0 0 2.2em; z-index: 3; }
+  #finale .stub:nth-child(3) { transform: rotate(-.8deg); margin: -4px 0 0 .8em; z-index: 2; }
+  #finale .stub:nth-child(4) { transform: rotate(1.3deg); margin: -4px 0 0 3em; z-index: 1; }
+
+  /* coltrane: keep the type over the portrait (the scroll-stopper), but the
+     stamp drops to a solid pasted label so it never fights the deckle edge */
+  .layout-center .cutout { width: min(46vh, 34vw); }
+  .layout-center .stage-right { inset: 2vh 0 auto; height: min(58vh, 62vw); }
+  #coltrane .stamp { background: var(--paper); color: var(--ink); border-color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  #coltrane .stamp span { color: var(--ink); }
+
+  /* bleed (Bessie): the portrait breaks the frame — oversized, cropped by the
+     right edge, headline alone in the open field. her own space. */
+  .layout-bleed .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'left' 'foot'; }
+  .layout-bleed .stage-right { position: absolute; inset: 0 -8vw 0 auto; width: 52vw; z-index: 1; align-items: center; justify-content: flex-end; min-height: 0; }
+  .layout-bleed .cutout { width: auto; height: 108vh; max-width: none; }
+  .layout-bleed .cutout img { height: 100%; width: auto; }
+  .layout-bleed .stage-left { position: relative; z-index: 3; justify-content: center; }
+  .layout-bleed .postmark { top: 8%; left: auto; right: 40vw; }
 
   /* hand-placed chrome: no two sections pin their ephemera in the same spot */
   #freeze .cutout { width: min(100%, 30vh); }
@@ -675,7 +695,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   #mozart .cutout { margin-left: 0; }
   #mozart .cutout2 { left: 2%; bottom: 0; width: 40%; }
   .panel.hero .panel-inner { align-content: center; }
-  .headline { font-size: clamp(3rem, 14.5vw, 5.2rem); }
+  .headline { font-size: clamp(3rem, 14.5vw, 5.2rem); line-height: .96; }
   .stage-left, .era, .controls { padding-left: clamp(20px, 6vw, 34px); }
   .rail { left: 8px; }
   .postcard { right: 10px; bottom: 10px; }

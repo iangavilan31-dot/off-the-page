@@ -32,6 +32,8 @@ for (const id of ids) {
     const out = [];
     for (let a = 0; a < chrome.length; a++)
       for (let b = a + 1; b < chrome.length; b++) {
+        // the finale's continuation tickets are a deliberately clipped stack
+        if (chrome[a].n === 'stub' && chrome[b].n === 'stub') continue;
         const A = chrome[a].r, B = chrome[b].r;
         const x = Math.min(A.right, B.right) - Math.max(A.left, B.left);
         const y = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
