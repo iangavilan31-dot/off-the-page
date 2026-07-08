@@ -73,6 +73,22 @@ Scores: D · design director **63** · E · editorial art director **66** · F �
 5. **Hero void** (M+N): headline mass centered in the field, desktop + mobile.
 6. Mobile finale headline collision fixed.
 
-## Round 6 — pending
+## Round 6 — 2026-07-07 (post off-the-page finale + collisions) · **MEAN 82.3 — FAIL** (highest yet; R cleared the gate)
 
-(to be filled when critics P/Q/R return)
+| Critic | Score | Verdict core |
+|---|---|---|
+| P · design director | 79 | finale now praised (real art direction); coltrane collision gone; but composition template repeats verbatim + every portrait 1747→1964 gets identical treatment "undercuts a concept built on change over time"; bach alone has the ruled frame |
+| Q · editorial art director | 81 | real structural kit + form-argues-content spreads; docked for THREE interchangeable cutout logics with no rule (die-cut vs deckle vs bleed), clementi's jagged mask beside mozart's clean one, and a finale that drops house style |
+| R · TikTok creative director | 87 | Bolden is a screen-record frame, hard cuts every scene, copyright-stamp voice is clever; dragged down by a flat freeze and a finale that "gets talky" (four footnote cards) right at the close |
+
+**Praised, protected:** hero cold-open, Bolden silence frame ("would legitimately blow up"), copyright-stamp voice, palette-as-timeline, form-argues-content (freeze/crossings/beethoven), honest sourcing.
+
+**Converged fixes (all shipped, commit `855b048`):**
+1. **Uniform treatment across 4 centuries** (P, deepest note): the halftone screen now ages — fine engraving dots (cell 5) for the classical figures coarsening to bold Blue Note dots (cell 9) for bebop/coltrane. The print language itself changes over time.
+2. **Finale** (Q+R, the ceiling every round): cut the four continuation cards (redundant with the postcard flip — the "syllabus" clutter) and the off-language line-art stand. Now one bold archival image (the real viola) + one headline.
+3. **Cutout craft** (Q): clementi's ragged mask cleaned (morphological close) so the die-cut reads clean beside Mozart.
+4. **Bessie** (R): recropped to lead with her face, not her hand; bleed anchors to the top.
+
+## Round 7 — pending
+
+(to be filled when critics S/T/U return)
