@@ -23,7 +23,7 @@ ANGLE = 45
 # name -> (source file, treatment, opts)  treatment: "cutout" (rembg head) or "clipping" (torn rect)
 # opts: gamma (tone lift for low-key photos), cutoff (autocontrast percentile clip)
 FIGURES = {
-    "bach": ("bach.jpg", "cutout", {}),
+    "bach": ("bach.jpg", "cutout", {"hem": True}),
     "mozart": ("mozart.jpg", "cutout", {}),
     "clementi": ("clementi.png", "cutout", {"gamma": 0.9, "crop": (0.05, 0.0, 0.95, 0.62)}),
     "beethoven": ("beethoven.jpg", "cutout", {}),
@@ -31,7 +31,7 @@ FIGURES = {
     "dvorak": ("dvorak.jpg", "cutout", {}),
     "bolden": ("bolden.png", "clipping", {"gamma": 1.25}),
     "armstrong": ("armstrong.jpg", "cutout", {"gamma": 1.3}),
-    "smith": ("smith.jpg", "cutout", {"equalize": 0.55, "gamma": 1.6, "cutoff": 2}),
+    "smith": ("smith.jpg", "cutout", {"equalize": 0.55, "gamma": 1.6, "cutoff": 2, "open": 31}),
     "gershwin": ("gershwin.jpg", "cutout", {"gamma": 1.2}),
     "ravel": ("ravel.jpg", "cutout", {}),
     "parker": ("parker.jpg", "cutout", {"gamma": 1.5, "cutoff": 2}),
@@ -155,6 +155,20 @@ def process(name, fname, treatment, opts=None):
             treatment = "clipping"
     if treatment == "clipping":
         mask = torn_rect_mask(src.size, seed=hash(name) % 1000)
+
+    if opts.get("open") and mask is not None:
+        # sever thin spurs (matting artifacts): erode, keep the main body,
+        # then re-admit only original pixels near it
+        k = opts["open"]
+        core = mask.filter(ImageFilter.MinFilter(k))
+        core = keep_largest_component(core)
+        region = core.filter(ImageFilter.MaxFilter(k + 4))
+        mask = Image.composite(mask, Image.new("L", mask.size, 0), region)
+    if opts.get("hem") and mask is not None:
+        # a bust crop that runs off the scan's edge gets the same torn hem
+        # as a clipping instead of a flat machine cut
+        mask = Image.composite(mask, Image.new("L", mask.size, 0),
+                               torn_rect_mask(src.size, jitter=18, seed=hash(name) % 997))
 
     # paper fill + ink dots, clipped by mask
     paper = Image.new("RGBA", src.size, PAPER + (255,))

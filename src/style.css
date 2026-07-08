@@ -636,6 +636,30 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .layout-split .controls { flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding-left: 0; }
   .layout-split .scrap { top: auto; bottom: 8%; left: 3.5%; right: auto; max-width: 30ch; }
   .layout-split .postmark { left: auto; right: 3%; top: 8%; }
+
+  /* finale: the payoff poster — the empty cutout at full portrait scale,
+     the citations pinned around it like ephemera, the ask over the top */
+  #finale .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'left' 'foot'; }
+  #finale .stage-right { position: absolute; inset: 4vh 0 0; z-index: 1; align-items: flex-start; min-height: 0; }
+  #finale .finale-visual { align-items: flex-end; }
+  #finale .you-cut { width: min(52vh, 38vw); }
+  #finale .viola { width: min(20vh, 160px); margin-left: -6vh; }
+  #finale .stage-left { z-index: 3; margin-top: auto; align-items: center; text-align: center; padding-left: 0; gap: 14px; }
+  #finale .headline { align-items: center; flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: .32em; font-size: clamp(3rem, 7.2vw, 6.8rem); }
+  #finale .controls { justify-content: center; padding-left: 0; }
+  #finale .stub-wall { position: static; max-width: none; }
+  #finale .stub { position: absolute; z-index: 3; max-width: 26ch; margin-left: 0; }
+  #finale .stub:nth-child(1) { left: 4%; top: 22%; transform: rotate(-3deg); }
+  #finale .stub:nth-child(2) { right: 3.5%; top: 27%; transform: rotate(2.2deg); }
+  #finale .stub:nth-child(3) { left: 5.5%; top: 42%; transform: rotate(1.6deg); }
+  #finale .stub:nth-child(4) { right: 5%; top: 47%; transform: rotate(-2deg); }
+
+  /* hand-placed chrome: no two sections pin their ephemera in the same spot */
+  #freeze .cutout { width: min(100%, 30vh); }
+  #bolden .postmark { top: auto; bottom: 12%; left: 6%; }
+  #record .postmark { left: auto; right: 5%; top: 9%; }
+  #armstrong .postmark { top: auto; bottom: 20%; left: 4%; }
+  .panel:nth-of-type(even) .tag { transform: rotate(1.3deg); }
 }
 
 /* ---------- responsive ---------- */
@@ -668,6 +692,16 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .postcard-inner { transition: none; }
   html.lenis { scroll-behavior: auto; }
 }
+
+/* ---------- the freeze: the ink drains out of the type ---------- */
+
+#freeze .headline {
+  color: transparent;
+  -webkit-text-stroke: 2.5px #151A20;
+  letter-spacing: .04em;
+}
+#freeze .postmark { display: none; }
+#freeze .cutout { opacity: .8; }
 
 /* motion pre-states are set by JS only when motion is allowed (FOUC-safe) */
 .js-motion .will-anim { visibility: hidden; }

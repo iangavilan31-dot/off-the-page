@@ -26,7 +26,7 @@ for (const id of ids) {
   await page.waitForTimeout(2800);
   const hits = await page.evaluate((i) => {
     const p = document.getElementById(i);
-    const chrome = [...p.querySelectorAll('.needle, .postcard .pc-front, .stamp, .ticket, .tag, .scrap')]
+    const chrome = [...p.querySelectorAll('.needle, .postcard .pc-front, .stamp, .ticket, .tag, .scrap, .postmark, .stub')]
       .map((el) => ({ n: el.className.split(' ')[0] || el.tagName, r: el.getBoundingClientRect() }))
       .filter((c) => c.r.width > 0);
     const out = [];

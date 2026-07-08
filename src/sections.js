@@ -82,7 +82,7 @@ function stageRight(s) {
           <path class="you-paper" d="M20 352 C22 250 40 205 92 190 C70 168 62 130 74 96 C88 56 124 32 152 34 C186 36 216 62 224 100 C231 135 222 168 202 189 C256 204 276 252 278 352 Z"/>
           <path class="you-hole" d="M40 352 C42 258 58 216 104 202 C82 180 76 140 86 110 C98 74 128 52 152 54 C182 56 206 78 214 110 C220 140 212 172 194 192 C240 206 256 260 258 352 Z"/>
         </g>
-        <text x="150" y="330" text-anchor="middle">YOU</text>
+        <text x="150" y="248" text-anchor="middle">YOU</text>
       </svg>
       <img class="viola" src="portraits/viola.webp"
         alt="A viola — Jacob Stainer, ca. 1660 (The Met, public domain; halftone treatment)"
