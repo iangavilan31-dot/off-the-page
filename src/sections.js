@@ -64,29 +64,8 @@ function stageRight(s) {
       <img src="${s.portrait2.src}" alt="${esc(s.portrait2.alt)}" loading="lazy" decoding="async"></figure>`;
   }
   if (s.id === 'finale') {
-    // the title made literal: the real instrument beside an EMPTY stand — no
-    // sheet on it. off the page. your move.
+    // the payoff is one bold archival image: the real instrument, waiting.
     h += `<div class="finale-visual will-anim">
-      <svg class="stand" viewBox="0 0 300 470" role="img" aria-label="An empty music stand — no sheet on the desk. Off the page.">
-        <defs>
-          <pattern id="youdots" width="7" height="7" patternUnits="userSpaceOnUse">
-            <rect width="7" height="7" fill="#efe7d2"/>
-            <circle cx="2" cy="2" r="1.35" fill="#241f18" opacity=".5"/>
-            <circle cx="5.5" cy="5.5" r="1.35" fill="#241f18" opacity=".5"/>
-          </pattern>
-        </defs>
-        <g class="stand-legs">
-          <path d="M150 300 L96 452"/><path d="M150 300 L150 460"/><path d="M150 300 L204 452"/>
-        </g>
-        <rect class="stand-stem" x="144" y="120" width="12" height="186"/>
-        <circle class="stand-collar" cx="150" cy="300" r="9"/>
-        <g class="stand-desk">
-          <path class="stand-fill" d="M60 96 L240 62 L245 96 L65 130 Z"/>
-          <path class="stand-lip" d="M62 128 L244 94 L247 108 L65 142 Z"/>
-          <path class="stand-bar" d="M150 96 L150 128"/>
-        </g>
-        <text class="stand-note" x="150" y="196" text-anchor="middle">YOUR MOVE</text>
-      </svg>
       <img class="viola" src="portraits/viola.webp"
         alt="A viola — Jacob Stainer, ca. 1660 (The Met, public domain; halftone treatment)"
         loading="lazy" decoding="async">

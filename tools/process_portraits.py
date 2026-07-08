@@ -21,36 +21,44 @@ CELL = 7                  # halftone cell px
 ANGLE = 45
 
 # name -> (source file, treatment, opts)  treatment: "cutout" (rembg head) or "clipping" (torn rect)
-# opts: gamma (tone lift for low-key photos), cutoff (autocontrast percentile clip)
+# opts: gamma (tone lift for low-key photos), cutoff (autocontrast percentile clip),
+#   cell (halftone screen frequency — the print language AGES across the page:
+#   a fine engraving screen for the classical figures coarsens to a bold
+#   newsprint / Blue Note dot for the jazz era, so the treatment itself changes
+#   over time instead of flattening four centuries into one effect).
 FIGURES = {
-    "bach": ("bach.jpg", "cutout", {"hem": True}),
-    "mozart": ("mozart.jpg", "cutout", {}),
-    "clementi": ("clementi.png", "cutout", {"gamma": 0.9, "crop": (0.05, 0.0, 0.95, 0.62)}),
-    "beethoven": ("beethoven.jpg", "cutout", {}),
-    "joachim": ("joachim.jpg", "cutout", {}),
-    "dvorak": ("dvorak.jpg", "cutout", {}),
-    "bolden": ("bolden.png", "clipping", {"gamma": 1.25}),
-    "armstrong": ("armstrong.jpg", "cutout", {"gamma": 1.3}),
-    "smith": ("smith.jpg", "cutout", {"equalize": 0.55, "gamma": 1.6, "cutoff": 2, "open": 31}),
-    "gershwin": ("gershwin.jpg", "cutout", {"gamma": 1.2}),
-    "ravel": ("ravel.jpg", "cutout", {}),
-    "parker": ("parker.jpg", "cutout", {"gamma": 1.5, "cutoff": 2}),
-    "gillespie": ("gillespie.jpg", "cutout", {"gamma": 1.3}),
-    "coltrane": ("coltrane.jpg", "cutout", {"gamma": 1.25}),
+    "bach": ("bach.jpg", "cutout", {"hem": True, "cell": 5}),
+    "mozart": ("mozart.jpg", "cutout", {"cell": 5}),
+    "clementi": ("clementi.png", "cutout", {"gamma": 0.9, "crop": (0.05, 0.0, 0.95, 0.62), "cell": 5, "smooth": True}),
+    "beethoven": ("beethoven.jpg", "cutout", {"cell": 5}),
+    "joachim": ("joachim.jpg", "cutout", {"cell": 6}),
+    "dvorak": ("dvorak.jpg", "cutout", {"cell": 6}),
+    "bolden": ("bolden.png", "clipping", {"gamma": 1.25, "cell": 8}),
+    "armstrong": ("armstrong.jpg", "cutout", {"gamma": 1.3, "cell": 8}),
+    "smith": ("smith.jpg", "cutout", {"equalize": 0.55, "gamma": 1.6, "cutoff": 2, "open": 31, "cell": 8, "crop": (0.08, 0.0, 0.92, 0.5)}),
+    "gershwin": ("gershwin.jpg", "cutout", {"gamma": 1.2, "cell": 7}),
+    "ravel": ("ravel.jpg", "cutout", {"cell": 7}),
+    "parker": ("parker.jpg", "cutout", {"gamma": 1.5, "cutoff": 2, "cell": 9}),
+    "gillespie": ("gillespie.jpg", "cutout", {"gamma": 1.3, "cell": 9}),
+    "coltrane": ("coltrane.jpg", "cutout", {"gamma": 1.25, "cell": 9}),
     # not a portrait: the Met's Jacob Stainer viola (ca. 1660, PD) for the finale
-    "viola": ("viola.jpg", "cutout", {"equalize": 0.45, "gamma": 2.1, "cutoff": 2}),
+    "viola": ("viola.jpg", "cutout", {"equalize": 0.45, "gamma": 2.1, "cutoff": 2, "cell": 6}),
 }
 
 
-def halftone(gray: Image.Image) -> Image.Image:
-    """Rotated-grid halftone: white L image with black dots sized by darkness."""
+def halftone(gray: Image.Image, cell: int = CELL) -> Image.Image:
+    """Rotated-grid halftone: white L image with black dots sized by darkness.
+
+    `cell` is the screen frequency — small = a fine engraving-era screen,
+    large = a coarse newsprint/Blue Note dot. It drifts by era across the page
+    so the print language itself ages from 1747 to 1964."""
     big = gray.rotate(ANGLE, expand=True, fillcolor=255, resample=Image.BICUBIC)
     w, h = big.size
-    small = big.resize((max(1, w // CELL), max(1, h // CELL)), Image.BOX)
+    small = big.resize((max(1, w // cell), max(1, h // cell)), Image.BOX)
     canvas = Image.new("L", (w, h), 255)
     d = ImageDraw.Draw(canvas)
     px = small.load()
-    max_r = CELL * 0.66
+    max_r = cell * 0.66
     for cy in range(small.size[1]):
         for cx in range(small.size[0]):
             v = px[cx, cy]
@@ -58,8 +66,8 @@ def halftone(gray: Image.Image) -> Image.Image:
             if darkness < 0.04:
                 continue
             r = max_r * math.sqrt(darkness)
-            x = cx * CELL + CELL / 2
-            y = cy * CELL + CELL / 2
+            x = cx * cell + cell / 2
+            y = cy * cell + cell / 2
             d.ellipse((x - r, y - r, x + r, y + r), fill=0)
     back = canvas.rotate(-ANGLE, expand=True, fillcolor=255, resample=Image.BICUBIC)
     bw, bh = back.size
@@ -145,7 +153,7 @@ def process(name, fname, treatment, opts=None):
     if g:
         gray = gray.point(lambda v: round(255 * (v / 255) ** (1 / g)))
     gray = ImageOps.autocontrast(gray, cutoff=opts.get("cutoff", 1))
-    ht = halftone(gray)  # L: black dots on white
+    ht = halftone(gray, opts.get("cell", CELL))  # L: black dots on white
 
     mask = None
     if treatment == "cutout":
@@ -164,6 +172,10 @@ def process(name, fname, treatment, opts=None):
         core = keep_largest_component(core)
         region = core.filter(ImageFilter.MaxFilter(k + 4))
         mask = Image.composite(mask, Image.new("L", mask.size, 0), region)
+    if opts.get("smooth") and mask is not None:
+        # close ragged knockout edges so a die-cut reads clean beside its neighbor
+        mask = mask.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7))
+        mask = mask.filter(ImageFilter.GaussianBlur(2.4)).point(lambda v: 255 if v > 128 else 0)
     if opts.get("hem") and mask is not None:
         # a bust crop that runs off the scan's edge gets the same torn hem
         # as a clipping instead of a flat machine cut

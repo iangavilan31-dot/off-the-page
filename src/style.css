@@ -474,29 +474,16 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .stub:nth-child(odd) { transform: rotate(-1.3deg); }
 .stub:nth-child(even) { transform: rotate(1.1deg); margin-left: 1.4em; }
 
-.finale-visual { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: min(2vw, 20px); }
-/* the empty music stand — the page, blank */
-.stand { width: min(34vw, 250px); filter: drop-shadow(0 16px 26px rgba(0,0,0,.22)); }
-.stand-fill, .stand-lip { fill: url(#youdots); stroke: #f5f0e4; stroke-width: 7; stroke-linejoin: round; }
-.stand-stem { fill: url(#youdots); stroke: #f5f0e4; stroke-width: 6; }
-.stand-collar { fill: url(#youdots); stroke: #f5f0e4; stroke-width: 5; }
-.stand-legs path { fill: none; stroke: var(--inktext); stroke-width: 9; stroke-linecap: round; }
-.stand-bar { fill: none; stroke: var(--inktext); stroke-width: 5; }
-.stand-note {
-  font-family: var(--headline);
-  font-size: 21px;
-  letter-spacing: 3px;
-  fill: var(--inktext);
-  transform: rotate(-9deg);
-  transform-origin: 150px 90px;
-}
+/* the finale's one bold image: the real instrument, waiting */
+.finale-visual { position: relative; display: flex; align-items: flex-end; justify-content: center; }
 /* the real thing: Met's Jacob Stainer viola (ca. 1660, PD), halftone-treated
    like every other clipping on the page */
 .viola {
-  width: min(20vw, 190px);
+  position: relative;
+  width: min(32vw, 320px);
   margin-bottom: 4px;
-  transform: rotate(4deg);
-  filter: drop-shadow(0 12px 22px rgba(0,0,0,.26));
+  transform: rotate(3deg);
+  filter: drop-shadow(0 16px 30px rgba(0,0,0,.3));
 }
 
 /* ---------- credits ---------- */
@@ -645,18 +632,12 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   .layout-split .scrap { top: auto; bottom: 8%; left: 3.5%; right: auto; max-width: 30ch; }
   .layout-split .postmark { left: auto; right: 3%; top: 8%; }
 
-  /* finale: a composed two-column poster — the argument (headline, the ask, the
-     four continuations clipped together) faces the payoff object (blank stand +
-     the real instrument). balanced, not scattered. */
-  #finale .stage-left { justify-content: center; gap: clamp(14px, 2.4vh, 26px); }
-  #finale .headline { font-size: clamp(3rem, 8vw, 6.6rem); }
-  #finale .stage-right { align-items: flex-end; }
-  #finale .stub-wall { gap: 0; }
-  #finale .stub { max-width: 40ch; position: relative; }
-  #finale .stub:nth-child(1) { transform: rotate(-1.4deg); margin-left: 0; z-index: 4; }
-  #finale .stub:nth-child(2) { transform: rotate(1deg); margin: -4px 0 0 2.2em; z-index: 3; }
-  #finale .stub:nth-child(3) { transform: rotate(-.8deg); margin: -4px 0 0 .8em; z-index: 2; }
-  #finale .stub:nth-child(4) { transform: rotate(1.3deg); margin: -4px 0 0 3em; z-index: 1; }
+  /* finale: one bold image + one headline — the grammar the whole scroll runs
+     on. the payoff object (real viola, blank stand) faces the closing line;
+     the continuations live on the postcard flip, not scattered on the poster. */
+  #finale .stage-left { justify-content: center; gap: clamp(16px, 3vh, 30px); }
+  #finale .headline { font-size: clamp(3.2rem, 8.5vw, 7rem); }
+  #finale .stage-right { align-items: center; }
 
   /* coltrane: keep the type over the portrait (the scroll-stopper), but the
      stamp drops to a solid pasted label so it never fights the deckle edge */
@@ -668,8 +649,8 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   /* bleed (Bessie): the portrait breaks the frame — oversized, cropped by the
      right edge, headline alone in the open field. her own space. */
   .layout-bleed .panel-inner { grid-template-columns: 1fr; grid-template-areas: 'era' 'left' 'foot'; }
-  .layout-bleed .stage-right { position: absolute; inset: 0 -8vw 0 auto; width: 52vw; z-index: 1; align-items: center; justify-content: flex-end; min-height: 0; }
-  .layout-bleed .cutout { width: auto; height: 108vh; max-width: none; }
+  .layout-bleed .stage-right { position: absolute; inset: 0 -6vw 0 auto; width: 54vw; z-index: 1; align-items: flex-start; justify-content: flex-end; min-height: 0; }
+  .layout-bleed .cutout { width: auto; height: 96vh; max-width: none; margin-top: 4vh; }
   .layout-bleed .cutout img { height: 100%; width: auto; }
   .layout-bleed .stage-left { position: relative; z-index: 3; justify-content: center; }
   .layout-bleed .postmark { top: 8%; left: auto; right: 40vw; }

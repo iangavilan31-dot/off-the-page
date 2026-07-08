@@ -265,12 +265,6 @@ export const SECTIONS = [
     headline: ['PICK UP', 'THE', 'THREAD'],
     tag: 'improvisation is not dead. it\'s waiting for you.',
     audio: { src: 'audio/bach.mp3', label: 'REPRISE — WHERE WE STARTED', credit: 'CC0 performance (Musopen)' },
-    stubs: [
-      'KÖLN · 1975 · JARRETT IMPROVISES THE BEST-SELLING SOLO PIANO ALBUM EVER',
-      'STOCKHOLM · 2024 · THE HALL HANDS MONTERO A THEME. SHE PLAYS.',
-      'PAGANINI DECLINES THE VIOLA · 1834 — THEN SENDS 20,000 FRANCS · 1838',
-      'CLARKE TIES BLOCH · 1919 · "I DO INDEED EXIST"',
-    ],
     ephemera: [{ type: 'postmark', lines: ['THE PRESENT', 'YOUR MOVE'] }],
     beatMs: 560,
     postcard: {
