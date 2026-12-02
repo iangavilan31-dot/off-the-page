@@ -280,7 +280,7 @@ export const SECTIONS = [
 ];
 
 export const CREDITS = {
-  intro: 'Every image on this page is a real archival scan — nothing here was AI-generated. Every recording is verified public-domain or CC0, checked file-by-file against the U.S. Music Modernization Act schedule (July 2026). Facts trace to a skeptic-reviewed research file; where a story is legend, the page says so.',
+  intro: 'Every image on this page is an archival scan. Every recording is verified public-domain or CC0, checked file-by-file against the U.S. Music Modernization Act schedule (July 2026). Facts trace to a skeptic-reviewed research file; where a story is legend, the page says so.',
   images: [
     'Bach — Elias Gottlob Haussmann, 1746 (PD, Wikimedia Commons)',
     'Mozart — Barbara Krafft, 1819 (PD, Wikimedia Commons)',
